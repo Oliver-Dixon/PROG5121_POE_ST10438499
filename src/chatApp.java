@@ -2,16 +2,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-
 /**
  *
  * @author noxid
  */
-
 import javax.swing.JOptionPane;
-
 public class chatApp {
-
     
     // Checks Username 
     public static boolean checkUserName(String username) {
@@ -22,16 +18,13 @@ public class chatApp {
             return false;
         }
     }
-
     
     // Checks Password 
     public static boolean checkPassword(String password) {
-
         // Check if the password is at least 8 characters long
         if (password.length() < 8) {
             return false;
         }
-
         // Checking for a capital letter
         boolean capital = false;
         // Goes through each letter in the password checking if there is a capital letter
@@ -40,7 +33,6 @@ public class chatApp {
                 capital = true;
             }
         }
-
         // Checking for a number
         boolean num = false;
         // Goes through each letter in the password checking if there is a number
@@ -49,7 +41,6 @@ public class chatApp {
                 num = true;
             }
         }
-
         // Checking for special character
         boolean SpecialChar = false;
         // Goes through each letter in the password checking if there is a special character
@@ -58,7 +49,6 @@ public class chatApp {
                 SpecialChar = true;
             }
         }
-
         // It checks all Captial letters, Numbers and Special characters
         if (capital && num && SpecialChar) {
             return true;
@@ -67,18 +57,25 @@ public class chatApp {
         }
     }
 
-
+    public static boolean checkCellPhoneNumber(String cellPhone) {
+        // Checks if the number starts with +27 and is followed by 9 digits
+        if (cellPhone.matches("^\\+27[0-9]{9}$")) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    
     public static void main(String[] args) {
-
         // Sign in to app 
         String firstName = JOptionPane.showInputDialog("Enter your first name:");
         String lastName = JOptionPane.showInputDialog("Enter your last name:");
         String username = JOptionPane.showInputDialog("Enter a username:");
         String password = JOptionPane.showInputDialog("Enter a password:");
+        String cellPhone = JOptionPane.showInputDialog("Enter your cell phone number (e.g. +27831234567):");
         
         // starts empty then is filled by successfuly captured or a verification check 
         String registrationMessage = "";
-
         // Checks username
         if (checkUserName(username)) {
             registrationMessage += "Username successfully captured.\n";
@@ -87,16 +84,21 @@ public class chatApp {
                     + "please make sure that your username contains "
                     + "an underscore and is no more than five characters in length.\n";
         }
-
         // Checks password
         if (checkPassword(password)) {
-            registrationMessage += "Password successfully captured.";
+            registrationMessage += "Password successfully captured.\n";
         } else {
             registrationMessage += "Password is not made coreectly "
                     + "please make sure that the password contains"
-                    + "at least eight characters, a capital letter, a number and a special character.";
+                    + "at least eight characters, a capital letter, a number and a special character.\n";
         }
-
+        // Checks cell phone number
+        if (checkCellPhoneNumber(cellPhone)) {
+            registrationMessage += "Cell phone number successfully added.";
+        } else {
+            registrationMessage += "Cell phone number incorrectly formatted "
+                    + "or does not contain international code.";
+        }
         // Show registration results
         JOptionPane.showMessageDialog(null, registrationMessage,
                 "Registration Feature", JOptionPane.INFORMATION_MESSAGE);
