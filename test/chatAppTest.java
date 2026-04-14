@@ -1,168 +1,130 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
-/**
- *
- * @author noxid
- */
-import javax.swing.JOptionPane;
-public class chatAppTest {
-    
-    // Checks Username 
-    public static boolean checkUserName(String username) {
-        //Checks if username contains an underscore and is less than 5 characters long 
-        if (username.contains("_") && username.length() <= 5) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-    
-    // Checks Password 
-    public static boolean checkPassword(String password) {
-        // Check if the password is at least 8 characters long
-        if (password.length() < 8) {
-            return false;
-        }
-        // Checking for a capital letter
-        boolean capital = false;
-        // Goes through each letter in the password checking if there is a capital letter
-        for (int i = 0; i < password.length(); i++) {
-            if (Character.isUpperCase(password.charAt(i))) {
-                capital = true;
-            }
-        }
-        // Checking for a number
-        boolean num = false;
-        // Goes through each letter in the password checking if there is a number
-        for (int i = 0; i < password.length(); i++) {
-            if (Character.isDigit(password.charAt(i))) {
-                num = true;
-            }
-        }
-        // Checking for special character
-        boolean SpecialChar = false;
-        // Goes through each letter in the password checking if there is a special character
-        for (int i = 0; i < password.length(); i++) {
-            if ("!@#$%^&*()_+-=[]{}|;':\",./<>?".contains(String.valueOf(password.charAt(i)))) {
-                SpecialChar = true;
-            }
-        }
-        // It checks all Captial letters, Numbers and Special characters
-        if (capital && num && SpecialChar) {
-            return true;
-        } else {
-            return false;
-        }
-    }
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-    public static boolean checkCellPhoneNumber(String cellPhone) {
-        // Checks if the number starts with +27 and is followed by 9 digits
-        if (cellPhone.matches("^\\+27[0-9]{9}$")) {
-            return true;
-        } else {
-            return false;
-        }
+public class chatAppTest {
+
+    // ==================== assertEquals TESTS ====================
+    
+    // Test: Username is correctly formatted
+    // Test Data: "kyl_1"
+    @Test
+    public void testUsernameCorrectlyFormatted() {
+        String result = chatApp.returnUsernameMessage("kyl_1");
+        assertEquals("Username successfully captured.", result);
     }
     
-    // Checks Login
-    // Compares the entered username and password with the registered ones
-    public static boolean loginUser(String registeredUsername, String registeredPassword, 
-            String enteredUsername, String enteredPassword) {
-        // Checks if both the username and password match
-        if (registeredUsername.equals(enteredUsername) && registeredPassword.equals(enteredPassword)) {
-            return true;
-        } else {
-            return false;
-        }
+    // Test: Username is incorrectly formatted
+    // Test Data: "kyle!!!!!!!"
+    @Test
+    public void testUsernameIncorrectlyFormatted() {
+        String result = chatApp.returnUsernameMessage("kyle!!!!!!!");
+        assertEquals("Username is not correctly formatted, please ensure that your username contains "
+                + "an underscore and is no more than five characters in length.", result);
     }
     
-    // Returns the login message
-    // If login is successful it welcomes the user with their name
-    // If login fails it tells the user to try again
-    public static String returnLoginStatus(boolean loginSuccess, String firstName, String lastName) {
-        if (loginSuccess) {
-            return "Welcome " + firstName + ", " + lastName + " it is great to see you again.";
-        } else {
-            return "Username or password incorrect, please try again.";
-        }
+    // Test: Password meets complexity requirements
+    // Test Data: "Ch&&sec@ke99!"
+    @Test
+    public void testPasswordMeetsComplexity() {
+        String result = chatApp.returnPasswordMessage("Ch&&sec@ke99!");
+        assertEquals("Password successfully captured.", result);
     }
     
-    // Returns the username message for testing
-    public static String returnUsernameMessage(String username) {
-        if (checkUserName(username)) {
-            return "Username successfully captured.";
-        } else {
-            return "Username is not correctly formatted, please ensure that your username contains "
-                    + "an underscore and is no more than five characters in length.";
-        }
+    // Test: Password does not meet complexity requirements
+    // Test Data: "password"
+    @Test
+    public void testPasswordDoesNotMeetComplexity() {
+        String result = chatApp.returnPasswordMessage("password");
+        assertEquals("Password is not correctly formatted, please ensure that the password contains "
+                + "at least eight characters, a capital letter, a number, and a special character.", result);
     }
     
-    // Returns the password message for testing
-    public static String returnPasswordMessage(String password) {
-        if (checkPassword(password)) {
-            return "Password successfully captured.";
-        } else {
-            return "Password is not correctly formatted, please ensure that the password contains "
-                    + "at least eight characters, a capital letter, a number, and a special character.";
-        }
+    // Test: Cell phone number is correctly formatted
+    // Test Data: "+27838968976"
+    @Test
+    public void testCellPhoneCorrectlyFormatted() {
+        String result = chatApp.returnCellPhoneMessage("+27838968976");
+        assertEquals("Cell number successfully captured.", result);
     }
     
-    // Returns the cell phone message for testing
-    public static String returnCellPhoneMessage(String cellPhone) {
-        if (checkCellPhoneNumber(cellPhone)) {
-            return "Cell number successfully captured.";
-        } else {
-            return "Cell number is incorrectly formatted or does not contain an international code, "
-                    + "please correct the number and try again.";
-        }
+    // Test: Cell phone number is incorrectly formatted
+    // Test Data: "08966553"
+    @Test
+    public void testCellPhoneIncorrectlyFormatted() {
+        String result = chatApp.returnCellPhoneMessage("08966553");
+        assertEquals("Cell number is incorrectly formatted or does not contain an international code, "
+                + "please correct the number and try again.", result);
     }
     
-    public static void main(String[] args) {
-        // Sign in to app 
-        String firstName = JOptionPane.showInputDialog("Enter your first name:");
-        String lastName = JOptionPane.showInputDialog("Enter your last name:");
-        String username = JOptionPane.showInputDialog("Enter a username:");
-        String password = JOptionPane.showInputDialog("Enter a password:");
-        String cellPhone = JOptionPane.showInputDialog("Enter your cell phone number (e.g. +27831234567):");
-        
-        // starts empty then is filled by successfuly captured or a verification check 
-        String registrationMessage = "";
-        boolean registrationSuccess = true;
-        // Checks username
-        registrationMessage += returnUsernameMessage(username) + "\n";
-        if (!checkUserName(username)) {
-            registrationSuccess = false;
-        }
-        // Checks password
-        registrationMessage += returnPasswordMessage(password) + "\n";
-        if (!checkPassword(password)) {
-            registrationSuccess = false;
-        }
-        // Checks cell phone number
-        registrationMessage += returnCellPhoneMessage(cellPhone);
-        if (!checkCellPhoneNumber(cellPhone)) {
-            registrationSuccess = false;
-        }
-        // Show registration results
-        JOptionPane.showMessageDialog(null, registrationMessage,
-                "Registration Feature", JOptionPane.INFORMATION_MESSAGE);
-        
-        // ---------- LOGIN ----------
-        // Only allows login if registration was successful
-        if (registrationSuccess) {
-            String loginUsername = JOptionPane.showInputDialog("Enter your username to login:");
-            String loginPassword = JOptionPane.showInputDialog("Enter your password to login:");
-            
-            // Checks if the login details match the registered details
-            boolean loginSuccess = loginUser(username, password, loginUsername, loginPassword);
-            // Gets the login message
-            String loginMessage = returnLoginStatus(loginSuccess, firstName, lastName);
-            
-            // Show login results
-            JOptionPane.showMessageDialog(null, loginMessage,
-                    "Login Feature", JOptionPane.INFORMATION_MESSAGE);
-        }
+    // Test: Login successful welcome message
+    @Test
+    public void testLoginSuccessMessage() {
+        String result = chatApp.logIn(true, "Kyle", "Smith");
+        assertEquals("Welcome Kyle, Smith it is great to see you again.", result);
+    }
+    
+    // Test: Login failed error message
+    @Test
+    public void testLoginFailedMessage() {
+        String result = chatApp.logIn(false, "Kyle", "Smith");
+        assertEquals("Username or password incorrect, please try again.", result);
+    }
+    
+    // ==================== assertTrue / assertFalse TESTS ====================
+    
+    // Test: Login Successful - should return True
+    @Test
+    public void testLoginSuccessful() {
+        boolean result = chatApp.loginUser("kyl_1", "Ch&&sec@ke99!", "kyl_1", "Ch&&sec@ke99!");
+        assertTrue(result);
+    }
+    
+    // Test: Login Failed - should return False
+    @Test
+    public void testLoginFailed() {
+        boolean result = chatApp.loginUser("kyl_1", "Ch&&sec@ke99!", "wrong", "wrong");
+        assertFalse(result);
+    }
+    
+    // Test: Username correctly formatted - should return True
+    @Test
+    public void testCheckUserNameTrue() {
+        boolean result = chatApp.checkUserName("kyl_1");
+        assertTrue(result);
+    }
+    
+    // Test: Username incorrectly formatted - should return False
+    @Test
+    public void testCheckUserNameFalse() {
+        boolean result = chatApp.checkUserName("kyle!!!!!!!");
+        assertFalse(result);
+    }
+    
+    // Test: Password meets complexity - should return True
+    @Test
+    public void testCheckPasswordTrue() {
+        boolean result = chatApp.checkPassword("Ch&&sec@ke99!");
+        assertTrue(result);
+    }
+    
+    // Test: Password does not meet complexity - should return False
+    @Test
+    public void testCheckPasswordFalse() {
+        boolean result = chatApp.checkPassword("password");
+        assertFalse(result);
+    }
+    
+    // Test: Cell phone correctly formatted - should return True
+    @Test
+    public void testCheckCellPhoneTrue() {
+        boolean result = chatApp.checkCellPhoneNumber("+27838968976");
+        assertTrue(result);
+    }
+    
+    // Test: Cell phone incorrectly formatted - should return False
+    @Test
+    public void testCheckCellPhoneFalse() {
+        boolean result = chatApp.checkCellPhoneNumber("08966553");
+        assertFalse(result);
     }
 }
