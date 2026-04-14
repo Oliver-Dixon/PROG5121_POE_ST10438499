@@ -66,6 +66,29 @@ public class chatApp {
         }
     }
     
+    // Checks Login
+    // Compares the entered username and password with the registered ones
+    public static boolean loginUser(String registeredUsername, String registeredPassword, 
+            String enteredUsername, String enteredPassword) {
+        // Checks if both the username and password match
+        if (registeredUsername.equals(enteredUsername) && registeredPassword.equals(enteredPassword)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    
+
+    // If login is successful it welcomes the user with their name
+    // If login fails it tells the user to try again
+    public static String logIn(boolean loginSuccess, String firstName, String lastName) {
+        if (loginSuccess) {
+            return "Welcome " + firstName + ", " + lastName + " it is great to see you again.";
+        } else {
+            return "Username or password incorrect, please try again.";
+        }
+    }
+    
     public static void main(String[] args) {
         // Sign in to app 
         String firstName = JOptionPane.showInputDialog("Enter your first name:");
@@ -76,6 +99,7 @@ public class chatApp {
         
         // starts empty then is filled by successfuly captured or a verification check 
         String registrationMessage = "";
+        boolean registrationSuccess = true;
         // Checks username
         if (checkUserName(username)) {
             registrationMessage += "Username successfully captured.\n";
@@ -83,6 +107,7 @@ public class chatApp {
             registrationMessage += "Username is not made correctly "
                     + "please make sure that your username contains "
                     + "an underscore and is no more than five characters in length.\n";
+            registrationSuccess = false;
         }
         // Checks password
         if (checkPassword(password)) {
@@ -91,6 +116,7 @@ public class chatApp {
             registrationMessage += "Password is not made coreectly "
                     + "please make sure that the password contains"
                     + "at least eight characters, a capital letter, a number and a special character.\n";
+            registrationSuccess = false;
         }
         // Checks cell phone number
         if (checkCellPhoneNumber(cellPhone)) {
@@ -98,9 +124,26 @@ public class chatApp {
         } else {
             registrationMessage += "Cell phone number incorrectly formatted "
                     + "or does not contain international code.";
+            registrationSuccess = false;
         }
         // Show registration results
         JOptionPane.showMessageDialog(null, registrationMessage,
                 "Registration Feature", JOptionPane.INFORMATION_MESSAGE);
+        
+
+        // Only allows login if the registration was successful
+        if (registrationSuccess) {
+            String loginUsername = JOptionPane.showInputDialog("Enter your username to login:");
+            String loginPassword = JOptionPane.showInputDialog("Enter your password to login:");
+            
+            // Checks if the login details match the registered details
+            boolean loginSuccess = loginUser(username, password, loginUsername, loginPassword);
+            // Gets the login message
+            String loginMessage = logIn(loginSuccess, firstName, lastName);
+            
+            // Shows the login details
+            JOptionPane.showMessageDialog(null, loginMessage,
+                    "Login Feature", JOptionPane.INFORMATION_MESSAGE);
+        }
     }
 }
