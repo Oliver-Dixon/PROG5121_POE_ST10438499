@@ -3,7 +3,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class chatAppTest {
 
-    // ==================== assertEquals TESTS ====================
     
     // Test: Username is correctly formatted
     // Test Data: "kyl_1"
@@ -69,8 +68,6 @@ public class chatAppTest {
         String result = chatApp.logIn(false, "Kyle", "Smith");
         assertEquals("Username or password incorrect, please try again.", result);
     }
-    
-    // ==================== assertTrue / assertFalse TESTS ====================
     
     // Test: Login Successful - should return True
     @Test
