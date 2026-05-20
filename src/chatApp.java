@@ -42,15 +42,15 @@ public class chatApp {
             }
         }
         // Checking for special character
-        boolean SpecialChar = false;
+        boolean specialChar = false;
         // Goes through each letter in the password checking if there is a special character
         for (int i = 0; i < password.length(); i++) {
             if ("!@#$%^&*()_+-=[]{}|;':\",./<>?".contains(String.valueOf(password.charAt(i)))) {
-                SpecialChar = true;
+                specialChar = true;
             }
         }
         // It checks all Captial letters, Numbers and Special characters
-        if (capital && num && SpecialChar) {
+        if (capital && num && specialChar) {
             return true;
         } else {
             return false;
@@ -78,7 +78,6 @@ public class chatApp {
         }
     }
     
-
     // If login is successful it welcomes the user with their name
     // If login fails it tells the user to try again
     public static String logIn(boolean loginSuccess, String firstName, String lastName) {
@@ -86,6 +85,36 @@ public class chatApp {
             return "Welcome " + firstName + ", " + lastName + " it is great to see you again.";
         } else {
             return "Username or password incorrect, please try again.";
+        }
+    }
+    
+    // Returns the username message for testing
+    public static String returnUsernameMessage(String username) {
+        if (checkUserName(username)) {
+            return "Username successfully captured.";
+        } else {
+            return "Username is not correctly formatted, please ensure that your username contains "
+                    + "an underscore and is no more than five characters in length.";
+        }
+    }
+    
+    // Returns the password message for testing
+    public static String returnPasswordMessage(String password) {
+        if (checkPassword(password)) {
+            return "Password successfully captured.";
+        } else {
+            return "Password is not correctly formatted, please ensure that the password contains "
+                    + "at least eight characters, a capital letter, a number, and a special character.";
+        }
+    }
+    
+    // Returns the cell phone message for testing
+    public static String returnCellPhoneMessage(String cellPhone) {
+        if (checkCellPhoneNumber(cellPhone)) {
+            return "Cell number successfully captured.";
+        } else {
+            return "Cell number is incorrectly formatted or does not contain an international code, "
+                    + "please correct the number and try again.";
         }
     }
     
@@ -113,8 +142,8 @@ public class chatApp {
         if (checkPassword(password)) {
             registrationMessage += "Password successfully captured.\n";
         } else {
-            registrationMessage += "Password is not made coreectly "
-                    + "please make sure that the password contains"
+            registrationMessage += "Password is not made correctly "
+                    + "please make sure that the password contains "
                     + "at least eight characters, a capital letter, a number and a special character.\n";
             registrationSuccess = false;
         }
@@ -130,7 +159,6 @@ public class chatApp {
         JOptionPane.showMessageDialog(null, registrationMessage,
                 "Registration Feature", JOptionPane.INFORMATION_MESSAGE);
         
-
         // Only allows login if the registration was successful
         if (registrationSuccess) {
             String loginUsername = JOptionPane.showInputDialog("Enter your username to login:");
